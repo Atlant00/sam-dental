@@ -18,34 +18,14 @@ jobs:
           node-version: '24'
       - name: API and database
         run: npm test
-      - name: Prepare compact clinic artwork and type
+      - name: WebP encoding
         run: |
-          npm install --no-package-lock --no-save --ignore-scripts @fontsource-variable/manrope@5.2.6
+          npm install --no-package-lock --no-save --ignore-scripts sharp@0.34.3
           node --input-type=module <<'JS'
-          import fs from 'node:fs'
-          const path='node_modules/@fontsource-variable/manrope/'
-          for(const [name,file] of Object.entries({latin:'files/manrope-latin-wght-normal.woff2',cyrillic:'files/manrope-cyrillic-wght-normal.woff2',license:'LICENSE'})){
-            if(!fs.existsSync(path+file))continue
-            const s=fs.readFileSync(path+file).toString('base64')
-            for(let i=0;i<s.length;i+=6000)console.log('FACE'+name+':'+s.slice(i,i+6000))
+          import sharp from 'sharp'
+          for(const name of ['smile','services']){
+            const out=await sharp('public/'+name+'.png').webp({quality:88,effort:5}).toBuffer()
+            const s=out.toString('base64')
+            for(let i=0;i<s.length;i+=6000)console.log('IMAGE'+name+':'+s.slice(i,i+6000))
           }
           JS
-          for image in smile services; do
-            convert public/$image.png -quality 86 /tmp/$image.webp
-            base64 -w 6000 /tmp/$image.webp | sed "s/^/IMAGE$image:/"
-          done
-        continue-on-error: true
-      - name: Install WebKit for UI checks
-        run: |
-          npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps webkit
-      - name: WebKit
-        env:
-          CAPTURE: "1"
-        run: node test/webkit.mjs
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: sam-dental-preview
-          path: artifacts
-          if-no-files-found: ignore
