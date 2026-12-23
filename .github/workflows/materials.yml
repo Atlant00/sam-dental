@@ -25,31 +25,7 @@ jobs:
             const data=file.toString('base64')
             for(let i=0;i<data.length;i+=6000)console.log('ASSET'+name+':'+data.slice(i,i+6000))
           }
-          for(const name of ['photo','macro']){
+          for(const name of ['tools']){
             output(name,await sharp('art/'+name+'.png').webp({quality:88,effort:5}).toBuffer())
           }
-          const root='node_modules/@fontsource/cormorant-garamond/'
-          for(const variant of ['600-normal','500-italic'])for(const subset of ['cyrillic','latin']){
-            const path=root+'files/cormorant-garamond-'+subset+'-'+variant+'.woff2'
-            output(subset+variant.replace('-',''),fs.readFileSync(path))
-          }
-          output('license',fs.readFileSync(root+'LICENSE'))
-          const base='https://api.openstreetmap.org/api/0.6/map.json?bbox=36.5933,55.1180,36.6180,55.1285'
-          const r=await fetch(base,{headers:{'User-Agent':'SamDental-Obninsk-LocationMap/1.0 (https://github.com/Atlant00/sam-dental)'},signal:AbortSignal.timeout(30000)})
-          if(!r.ok){console.log(r.status);process.exit(0)}
-          const {elements}=await r.json()
-          const geo=new Map()
-          const ways=[], stops=[]
-          for(const {id,type,lon,lat,tags} of elements)if(type==='node'){
-            const xy=[Math.round((lon-36.605647)*63650),Math.round((55.123214-lat)*111300)]
-            geo.set(id,xy)
-            if(tags?.highway==='bus_stop'||tags?.public_transport==='platform')stops.push([tags.name,xy])
-          }
-          for(const {type,tags:t,nodes} of elements)if(type==='way'&&t){
-            let type=t.highway || (t.building?'building':t.leisure==='park'||t.landuse==='grass'||t.natural==='wood'||t.leisure==='garden'||t.landuse==='forest'?'park':'')
-            if(!type || ['steps','track','construction','cycleway','service_link'].includes(type))continue
-            let points=nodes.map(id=>geo.get(id)).filter(Boolean)
-            if(points.length>=2)ways.push([type,t.name||t['addr:housenumber']||'',points])
-          }
-          output('map',Buffer.from(JSON.stringify({ways,stops})))
           JS
