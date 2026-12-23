@@ -207,3 +207,6 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+.phone-list a{display:block;width:100%;padding:14px 12px;border-radius:16px;background:var(--light);color:var(--deep);text-align:center;text-decoration:none;font-weight:650;font-size:1.16rem}
+.phone-list a:first-child{background:var(--teal);color:white}

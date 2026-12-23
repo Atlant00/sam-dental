@@ -11,6 +11,8 @@ const phone = form.elements.phone
 const send = form.querySelector('button[type=submit]')
 let sending = false
 let mode = 'offline'
+const hasBackend = document.documentElement.hasAttribute('data-backend')
+$('#staff').hidden = !hasBackend
 
 function toggleMenu(show) {
   menu.classList.toggle('open', show)
@@ -88,7 +90,7 @@ async function setup() {
     renderMode()
   } catch { /* Phone links remain available if the API is offline. */ }
 }
-if (location.protocol !== 'file:') setup()
+if (hasBackend) setup()
 
 all('[data-book]').forEach(btn => btn.onclick = () => {
   info.close()
@@ -97,7 +99,7 @@ all('[data-book]').forEach(btn => btn.onclick = () => {
     $('#success').hidden = true
     form.querySelector('.error').textContent = ''
     renderMode()
-    if (mode === 'offline' && location.protocol !== 'file:') setup()
+    if (mode === 'offline' && hasBackend) setup()
   }
   booking.showModal()
   booking.scrollTop = 0

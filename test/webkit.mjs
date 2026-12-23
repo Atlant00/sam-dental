@@ -74,6 +74,27 @@ try {
     }
     await page.close()
   }
+  if (process.env.PAGES_CHECK === 'yes') {
+    const home = 'https://atlant00.github.io/sam-dental/'
+    const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+    page.setDefaultTimeout(7500)
+    page.on('pageerror',err=>errors.push(err.message))
+    for (let attempt=0;attempt<10;attempt++) {
+      const response=await page.goto(home+'?check='+Date.now(),{waitUntil:'networkidle',timeout:20000})
+      if(response.ok() && await page.locator('.hero h1').count())break
+      await page.waitForTimeout(6000)
+    }
+    await page.locator('.hero h1').waitFor()
+    assert.equal(await page.locator('#staff').isVisible(),false)
+    assert.equal(await page.locator('.hero-art img').evaluate(img=>img.naturalWidth),1536)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)
+    await page.locator('.hero [data-book]').click()
+    await page.locator('#offline').waitFor()
+    assert.deepEqual(await page.locator('#offline a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['tel:+74843979922','tel:+79065099922'])
+    assert.equal(await page.locator('#request').isVisible(),false)
+    console.log('GitHub Pages passed',home,await page.title())
+    await page.close()
+  }
   assert.deepEqual(errors,[])
   console.log('WebKit booking and staff flow passed')
 }finally{
