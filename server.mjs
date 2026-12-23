@@ -9,7 +9,9 @@ const env = process.env
 const live = env.MODE === 'live'
 if (env.MODE && !['demo','live'].includes(env.MODE)) throw Error('MODE = demo or live')
 const port = Number(env.PORT || 3000)
-const origin = new URL(env.PUBLIC_ORIGIN || 'http://127.0.0.1:' + port)
+const codespace = !live && !env.PUBLIC_ORIGIN && env.CODESPACES==='true' && env.CODESPACE_NAME && env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+const fallback = codespace ? 'https://'+env.CODESPACE_NAME+'-'+port+'.'+env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN : 'http://127.0.0.1:'+port
+const origin = new URL(env.PUBLIC_ORIGIN || fallback)
 const secure = origin.protocol === 'https:'
 if (!secure && !['127.0.0.1','localhost','[::1]'].includes(origin.hostname)) throw Error('Set HTTPS PUBLIC_ORIGIN')
 if (live && (!secure || !env.DATA_DIR || !env.ADMIN_SECRET || env.APPROVED_POLICY !== 'yes')) {
@@ -19,7 +21,7 @@ const token = () => randomBytes(32).toString('base64url')
 const digest = value => createHash('sha256').update(value).digest()
 const secret = env.ADMIN_SECRET || token()
 if (secret.length < 24) throw Error('ADMIN_SECRET must have at least 24 characters')
-if (!env.ADMIN_SECRET && !secure && !env.HOST) console.log('Локальный деморежим. Временный пароль панели:', secret)
+if (!env.ADMIN_SECRET && (!secure || codespace) && !env.HOST) console.log('Локальный деморежим. Временный пароль панели:', secret)
 else if (!env.ADMIN_SECRET) throw Error('Set ADMIN_SECRET when exposing the demo')
 const adminHash = digest(secret)
 const mode = live ? 'live' : 'demo'
@@ -51,9 +53,9 @@ for (const [key,host] of Object.entries({telegram:'t.me',whatsapp:'wa.me',max:'m
 }
 const publicDir = fileURLToPath(new URL('./public/',import.meta.url))
 const assets = new Map()
-const mime = {'.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'}
-for (const file of ['index.html','admin.html','style.css','site.js','admin.js','admin.css','mark.svg','chevron.svg','smile.png','services.png','smile.webp','services.webp','font.woff2','font-ru.woff2']) {
-  if (!existsSync(publicDir+file)) continue
+const mime = {'.txt':'text/plain; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'}
+for (const file of ['index.html','admin.html','style.css','site.js','admin.js','admin.css','mark.svg','chevron.svg','OFL.txt','smile.webp','services.webp','font.woff2','font-ru.woff2']) {
+  if (!existsSync(publicDir+file)) throw Error('Missing public file: '+file)
   assets.set('/'+file, {body:readFileSync(publicDir+file), type:mime[extname(file)] || 'font/woff2'})
 }
 assets.set('/',assets.get('/index.html'))

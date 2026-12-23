@@ -23,21 +23,21 @@ try {
     await page.goto(base,{waitUntil:'networkidle'})
     const layout=await page.evaluate(()=>({
       pageWidth:document.documentElement.scrollWidth,
+      font:document.fonts.check('16px Manrope','Стоматология'),
+      distance:Math.round(document.querySelector('.hero-art').getBoundingClientRect().top-document.querySelector('.time').getBoundingClientRect().bottom),
       heading:document.querySelector('h1').getBoundingClientRect().height,
       hero:document.querySelector('.hero-art img').naturalWidth,
       over:[...document.querySelectorAll('h1,h2,.service-name,.bar,.intro,.hero-copy')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className),
     }))
     console.log(width, layout)
     assert.equal(layout.pageWidth,width)
+    if(width < 500) assert.ok(layout.distance >= 0)
+    assert.ok(layout.font)
     assert.ok(layout.hero>900)
     assert.deepEqual(layout.over,[])
     if(width===390||width===1440){
       await page.screenshot({path:'artifacts/page-'+width+'.jpg',type:'jpeg',quality:86,fullPage:true})
-      const screenshot=await page.screenshot({path:'artifacts/view-'+width+'.jpg',type:'jpeg',quality:80})
-      if(process.env.CAPTURE==='1'){
-        const data=screenshot.toString('base64')
-        for(let i=0;i<data.length;i+=6000)console.log('VIEW'+width+':'+data.slice(i,i+6000))
-      }
+      await page.screenshot({path:'artifacts/view-'+width+'.jpg',type:'jpeg',quality:88})
     }
     await page.locator('.service').nth(1).click()
     assert.equal(await page.locator('#service-title').textContent(),'Имплантация')

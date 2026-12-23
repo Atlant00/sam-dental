@@ -1,3 +1,5 @@
+@font-face{font-family:Manrope;src:url("font.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url("font-ru.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{--ink:#112f36;--teal:#07858a;--deep:#006e73;--text:#435e64;--light:#eff9f8;--line:#dce7e7;--pad:clamp(22px,6.1vw,110px);--head:86px;--r:24px;color:var(--ink);font:100%/1.53 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 10px);-webkit-text-size-adjust:100%}
@@ -40,7 +42,7 @@ nav{gap:clamp(20px,2.4vw,48px);font-size:1rem;font-weight:500}
 .address,.time{gap:9px;line-height:1.35;font-weight:500}
 .address{color:#27555a;width:max-content;font-size:1rem}
 .address svg{width:20px}
-h1,h2,h3{font-weight:650;letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(3.55rem,5.75vw,5.56rem);letter-spacing:-.055em;line-height:1.035;margin:24px 0 23px}
 h1 span{color:var(--teal)}
 .hero-copy p{color:#365359;font-size:clamp(1.1rem,1.45vw,1.35rem);line-height:1.52;letter-spacing:-.017em;margin-bottom:32px}
@@ -58,9 +60,9 @@ h2{font-size:clamp(2rem,3.35vw,3.4rem);margin-bottom:clamp(24px,2.2vw,38px)}
 h3{font-size:clamp(1.2rem,1.6vw,1.6rem)}
 .service-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.3vw,22px)}
 .service{background:linear-gradient(140deg,#f3f9f9,#e7f4f4);border-radius:var(--r);position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;padding:24px 6px 14px;gap:10px;overflow:hidden}
-.art{display:block;aspect-ratio:1;width:70%;max-width:164px;background-image:url(services.png);background-repeat:no-repeat;background-size:300% 200%;mix-blend-mode:multiply;transition:transform .35s ease}
+.art{display:block;aspect-ratio:1;width:70%;max-width:164px;background-image:url(services.webp);background-repeat:no-repeat;background-size:300% 200%;mix-blend-mode:multiply;transition:transform .35s ease}
 .a0{background-position:left top}.a1{background-position:center top}.a2{background-position:right top}.a3{background-position:left bottom}.a4{background-position:center bottom}.a5{background-position:right bottom}
-.service-name{display:grid;place-items:center;font-size:clamp(1rem,1.37vw,1.32rem);font-weight:600;min-height:2.6em;line-height:1.2;letter-spacing:-.03em;max-width:100%;overflow-wrap:anywhere}
+.service-name{display:grid;place-items:center;font-size:clamp(1rem,1.37vw,1.32rem);font-weight:600;min-height:2.6em;line-height:1.2;letter-spacing:-.035em;max-width:100%;overflow-wrap:anywhere}
 .plus{position:absolute;right:12px;top:12px;width:32px;height:32px;background:white;transition:background .22s,color .22s}
 .plus svg{width:18px}
 .intro,.split,.contact-grid{display:grid;gap:clamp(30px,5vw,86px)}
@@ -130,7 +132,7 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
  .service:hover .plus,.round:hover{background:var(--teal);color:white}
 }
 @media(min-width:1801px){.hero-art{mask-image:linear-gradient(to right,transparent,#000 30%,#000 85%,transparent)}}
-@media(max-width:1180px){:root{--pad:4vw}.bar nav{gap:20px}.actions{gap:12px}.service-name{font-size:1rem}.service{border-radius:20px}.call{font-size:1rem}}
+@media(max-width:1180px){:root{--pad:4vw}.bar nav{gap:20px}.actions{gap:12px}.service-name{font-size:clamp(.895rem,1.39vw,1rem)}.service{border-radius:20px}.call{font-size:1rem}}
 @media(max-width:1020px){
  :root{--head:76px}
  #hamburger{display:grid}
@@ -139,7 +141,7 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
  nav.open{display:block}nav a{display:block;border-top:1px solid var(--line);padding:14px 0}
  .hero-art{width:70%;mask-image:linear-gradient(to right,transparent,#000 40%)}
  h1{font-size:6.25vw}.hero-inner{min-height:480px}
- .hero-copy p{font-size:1.02rem;max-width:44vw}
+ .hero-copy p{font-size:1rem;max-width:44vw}
  .service-list{grid-template-columns:repeat(6,1fr)}
  .service{grid-column:span 2}.service:nth-child(4){grid-column:2/4}
  .consult{padding:26px 14px}.intro{grid-template-columns:1.2fr 1fr}
@@ -153,12 +155,12 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
  .call span{display:none}.actions{gap:9px}
  .actions .btn{font-size:.92rem;padding:11px 17px;min-height:42px}
  .round{width:42px;height:42px}
- .hero-inner{min-height:0;display:block;padding-bottom:clamp(282px,69vw,395px)}
+ .hero-inner{min-height:0;display:block;padding-bottom:clamp(310px,75vw,438px)}
  .hero-copy{padding:32px 0 0}
  .hero-art{width:100%;height:clamp(301px,74vw,425px);top:auto;bottom:0;mask-image:linear-gradient(to bottom,transparent,#000 22%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%)}
  .hero-art img{object-position:58% 39%}
  h1{font-size:clamp(2.38rem,10.94vw,3.55rem);line-height:1.045;margin:16px 0}
- .hero-copy p{max-width:none;line-height:1.45;font-size:1.03rem;margin-bottom:22px}
+ .hero-copy p{max-width:none;line-height:1.45;font-size:1rem;margin-bottom:22px}
  .address,.time{font-size:.883rem;gap:6px;letter-spacing:-.012em}
  .address svg,.time svg{width:17px}
  .time{margin-top:16px}
@@ -169,10 +171,10 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
  h2{margin-bottom:20px}
  .service-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .service,.service:nth-child(4){grid-column:auto;padding-top:22px;gap:2px;padding-bottom:7px}
- .service .art{width:70%;max-width:125px}
+ .service-name{font-size:1rem}.service .art{width:70%;max-width:125px}
  .service:last-child{grid-column:span 2;flex-direction:row;gap:12px;padding:16px;justify-content:center}
  .service:last-child .art{width:29%;max-width:105px}
- .service:last-child .service-name{text-align:left;max-width:57%;margin-right:15px}
+ .service:last-child .service-name{text-align:left;max-width:64%;margin-right:12px}
  .service .plus{width:28px;height:28px;right:9px;top:9px}
  .split,.contact-grid,.intro{grid-template-columns:1fr}
  .intro{padding-block:38px;gap:26px}
@@ -198,8 +200,8 @@ input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;margin:0;fl
  .hero-copy p{font-size:1rem}.address,.time{font-size:.813rem}
  .hero .btn,.slots span{font-size:.88rem}
  .service-name{font-size:.93rem}
- .service:last-child{padding:12px 10px;justify-content:flex-start}
- .service:last-child .service-name{font-size:.88rem}
+ .service:last-child{padding:12px 8px;justify-content:flex-start}
+ .service:last-child .service-name{font-size:.88rem;margin-right:0}.service:last-child .art{width:23%}
  .plus{width:23px;height:23px}
 }
 @media(prefers-reduced-motion:reduce){

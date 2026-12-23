@@ -49,7 +49,7 @@ test('Callback storage, privacy, access and staff workflow', {timeout:30000}, as
   const demo={mode:'demo',consent:true,slot:'2',phone:'not retained',name:'discard'}
   await start('demo')
   await t.test('assets and private routes',async()=>{
-    for (const asset of ['/','/admin','/site.js','/style.css','/admin.js','/admin.css','/mark.svg','/smile.png','/services.png']){
+    for (const asset of ['/','/admin','/site.js','/style.css','/admin.js','/admin.css','/mark.svg','/font.woff2','/font-ru.woff2','/smile.webp','/services.webp']){
       const r=await fetch(base+asset)
       assert.equal(r.status,200,asset)
       assert.ok((await r.arrayBuffer()).byteLength>100)
