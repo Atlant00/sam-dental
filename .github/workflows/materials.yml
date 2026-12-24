@@ -1,31 +1,36 @@
-name: Prepare design assets
+name: Mobile layout review
 on:
   push:
     branches: [design/sam-materials]
 permissions:
   contents: read
 jobs:
-  assets:
+  preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: WebP, Cormorant Garamond and local street geometry
-        run: |
-          npm install --no-package-lock --no-save --ignore-scripts sharp@0.34.3 @fontsource/cormorant-garamond@5
+      - run: |
+          npm install --no-package-lock --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps webkit
           node --input-type=module <<'JS'
-          import fs from 'node:fs'
-          import sharp from 'sharp'
-          function output(name,file) {
-            const data=file.toString('base64')
-            for(let i=0;i<data.length;i+=6000)console.log('ASSET'+name+':'+data.slice(i,i+6000))
+          import {webkit} from 'playwright'
+          const browser=await webkit.launch()
+          for (const [width,height] of [[390,844],[1400,900]]){
+            const page=await browser.newPage({viewport:{width,height},locale:'ru-RU',isMobile:width<500,hasTouch:width<500})
+            await page.goto('https://atlant00.github.io/sam-dental/?v=3',{waitUntil:'networkidle'})
+            await page.waitForTimeout(1400)
+            for(const [which,sel] of [['hero','.hero'],['services','#services'],['map','.map'],['team','#team'],['calc','#estimate']]){
+              if(width>500&&which!=='hero'&&which!=='map')continue
+              await page.locator(sel).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
+              await page.waitForTimeout(1000)
+              const img=await page.screenshot({type:'jpeg',quality:74})
+              const data=img.toString('base64')
+              for(let i=0;i<data.length;i+=6000)console.log('ASSET'+which+width+':'+data.slice(i,i+6000))
+            }
+            await page.close()
           }
-          for(const name of ['tools']){
-            output(name,await sharp('art/'+name+'.png').webp({quality:88,effort:5}).toBuffer())
-          }
+          await browser.close()
           JS
