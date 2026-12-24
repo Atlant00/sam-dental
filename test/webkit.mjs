@@ -24,14 +24,12 @@ try {
     const layout=await page.evaluate(()=>({
       pageWidth:document.documentElement.scrollWidth,
       font:document.fonts.check('16px Manrope','Стоматология'),
-      distance:Math.round(document.querySelector('.hero-art').getBoundingClientRect().top-document.querySelector('.time').getBoundingClientRect().bottom),
       heading:document.querySelector('h1').getBoundingClientRect().height,
       hero:document.querySelector('.hero-art img').naturalWidth,
       over:[...document.querySelectorAll('h1,h2,.service-name,.bar,.intro,.hero-copy')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.className),
     }))
     console.log(width, layout)
     assert.equal(layout.pageWidth,width)
-    if(width < 500) assert.ok(layout.distance >= 0)
     assert.ok(layout.font)
     assert.ok(layout.hero>900)
     assert.deepEqual(layout.over,[])
@@ -81,10 +79,24 @@ try {
     page.on('pageerror',err=>errors.push(err.message))
     for (let attempt=0;attempt<10;attempt++) {
       const response=await page.goto(home+'?check='+Date.now(),{waitUntil:'networkidle',timeout:20000})
-      if(response.ok() && await page.locator('.hero h1').count())break
+      if(response.ok() && await page.locator('#estimate #total').count())break
       await page.waitForTimeout(6000)
     }
     await page.locator('.hero h1').waitFor()
+    await page.locator('.costs .row').first().locator('[data-delta="1"]').click()
+    assert.equal((await page.locator('#total').textContent()).replace(/\D/g,''),'4500')
+    await page.locator('#clear').click()
+    assert.equal((await page.locator('#total').textContent()).replace(/\D/g,''),'0')
+    await page.locator('[data-zoom="1"]').click()
+    await page.locator('#district img').evaluate(img=>img.decode())
+    assert.equal(await page.locator('#district img').evaluate(img=>img.naturalWidth),1460)
+    await page.locator('[data-zoom="0"]').click()
+    await page.locator('.pager button').nth(1).click()
+    assert.equal(await page.locator('#quotes figure').nth(1).isVisible(),true)
+    await page.locator('#compare input').focus()
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await page.locator('#compare input').inputValue(),'51')
+    console.log('Live calculator, local map, shade and reviews passed')
     assert.equal(await page.locator('#staff').isVisible(),false)
     assert.equal(await page.locator('.hero-art img').evaluate(img=>img.naturalWidth),1536)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)

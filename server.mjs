@@ -57,7 +57,7 @@ const mime = {'.txt':'text/plain; charset=utf-8','.webp':'image/webp','.svg':'im
 const homepage = readFileSync(new URL('./index.html',import.meta.url),'utf8')
   .replace('<html lang="ru">','<html lang="ru" data-backend>')
 assets.set('/index.html',{body:Buffer.from(homepage),type:mime['.html']})
-for (const file of ['admin.html','style.css','site.js','admin.js','admin.css','mark.svg','chevron.svg','OFL.txt','smile.webp','services.webp','font.woff2','font-ru.woff2']) {
+for (const file of ['design.css','obninsk.svg','portrait.webp','tone.webp','display-ru.woff2','display-en.woff2','italic-ru.woff2','italic-en.woff2','Cormorant-OFL.txt','dentistry.webp','admin.html','style.css','site.js','admin.js','admin.css','mark.svg','chevron.svg','OFL.txt','smile.webp','services.webp','font.woff2','font-ru.woff2']) {
   if (!existsSync(publicDir+file)) throw Error('Missing public file: '+file)
   const asset = {body:readFileSync(publicDir+file), type:mime[extname(file)] || 'font/woff2'}
   assets.set('/'+file,asset)
