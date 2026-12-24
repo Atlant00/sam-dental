@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <title>Демо · С.А.М.-Дент — Стоматология в Обнинске</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="demo-note">Демоверсия сайта · Запись в клинику отключена</div>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="./">
+        <div class="logo-circle">С.А.М.</div>
+        <div>
+          <div class="logo-title">С.А.М.-Дент</div>
+          <div class="logo-sub">г. Обнинск, пр. Маркса, д. 81</div>
+        </div>
+      </a>
+      <div class="header-phones">
+        <a href="tel:+74843979922">+7 (484) 397-99-22</a>
+        <a href="tel:+79065099922">+7 (906) 509-99-22</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Качественное лечение зубов с гарантией в Обнинске</h1>
+        <p>
+          Благодаря современным технологиям процедуры проходят с максимальным комфортом.
+          Запишитесь на бесплатную консультацию прямо сейчас.
+        </p>
+        <div class="cta-group">
+          <a href="#booking" class="btn btn-primary">Записаться на приём</a>
+          <a href="tel:+74843979922" class="btn btn-outline">Позвонить</a>
+        </div>
+        <div class="messengers">
+          <a class="btn-msg btn-wa" href="https://wa.me/79065099922" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-msg btn-tg" href="https://t.me/+79065099922" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn-msg btn-max" href="https://max.ru/" target="_blank" rel="noopener" title="Замените ссылку на профиль клиники в MAX">MAX</a>
+        </div>
+      </div>
+
+      <div class="card" id="booking">
+        <h2 style="font-size:22px; margin-bottom:14px;">Онлайн-запись</h2>
+        <form id="bookingForm" autocomplete="off" class="form-grid" method="post">
+          <div>
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" value="Анна" placeholder="Например, Анна" required />
+          </div>
+          <div>
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" value="+7 (000) 000-00-00" placeholder="+7 (000) 000-00-00" required />
+          </div>
+          <div>
+            <label for="service">Услуга</label>
+            <select id="service" name="service">
+              <option value="Бесплатная консультация">Бесплатная консультация</option>
+              <option value="Терапия">Терапия</option>
+              <option value="Имплантация">Имплантация</option>
+              <option value="Ортопедия">Ортопедия</option>
+              <option value="Отбеливание зубов">Отбеливание зубов</option>
+              <option value="Профессиональная гигиена">Профессиональная гигиена</option>
+            </select>
+          </div>
+          <div>
+            <label for="comment">Комментарий (необязательно)</label>
+            <textarea id="comment" name="comment" rows="2" placeholder="Удобное время для звонка"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Проверить запись</button>
+          <small>Для теста используйте вымышленные данные. В панель попадёт только выбранная услуга.</small>
+        </form>
+        <div id="statusMsg" class="status-msg" role="status"></div>
+        <a class="demo-link" href="admin.html">Посмотреть демо-панель →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Наши услуги</h2>
+      <div class="services-grid">
+        <div class="card service-card">
+          <h3>Терапия</h3>
+          <p>Бережное лечение кариеса, пульпита и восстановление зубов с гарантией.</p>
+        </div>
+        <div class="card service-card">
+          <h3>Имплантация</h3>
+          <p>Восстановление утраченных зубов современными системами с комфортом.</p>
+        </div>
+        <div class="card service-card">
+          <h3>Ортопедия</h3>
+          <p>Коронки, виниры и протезирование для красивой и естественной улыбки.</p>
+        </div>
+        <div class="card service-card">
+          <h3>Отбеливание зубов</h3>
+          <p>Безопасное осветление эмали для заметного и стойкого результата.</p>
+        </div>
+        <div class="card service-card">
+          <h3>Профессиональная гигиена</h3>
+          <p>Комплексная чистка, удаление налёта и зубного камня, профилактика кариеса.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Контакты и график работы</h2>
+      <div class="info-grid">
+        <div class="card">
+          <h3>Адрес</h3>
+          <p style="margin-top:8px;">Калужская область, г. Обнинск, проспект Маркса, д. 81</p>
+        </div>
+        <div class="card">
+          <h3>Телефоны</h3>
+          <p style="margin-top:8px;">
+            <a href="tel:+74843979922">+7 (484) 397-99-22</a><br />
+            <a href="tel:+79065099922">+7 (906) 509-99-22</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>График работы</h3>
+          <p style="margin-top:8px;">
+            Будни: 09:00–19:00<br />
+            Суббота: 09:00–19:00<br />
+            Воскресенье: выходной
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © С.А.М.-Дент, Обнинск. Все права защищены.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const key = 'sam-dental:gemini:demo:v1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      statusMsg.className = 'status-msg err';
+      const fields = form.elements;
+      const name = fields.namedItem('name').value.trim();
+      const digits = fields.namedItem('phone').value.replace(/\D/g, '');
+      if (name.length < 2 || name.length > 80) {
+        statusMsg.textContent = 'Укажите имя от 2 до 80 символов.';
+        return;
+      }
+      if (digits.length < 10 || digits.length > 15) {
+        statusMsg.textContent = 'Укажите корректный номер телефона.';
+        return;
+      }
+      try {
+        const items = JSON.parse(sessionStorage.getItem(key) || '[]');
+        items.unshift({
+          id: (items[0]?.id || 0) + 1,
+          created_at: new Date().toLocaleString('ru-RU'),
+          service: fields.namedItem('service').value,
+          status: 'new'
+        });
+        sessionStorage.setItem(key, JSON.stringify(items.slice(0, 20)));
+        statusMsg.textContent = 'Тестовая заявка появилась в демо-панели этой вкладки. В клинику ничего не отправлено.';
+        statusMsg.className = 'status-msg ok';
+        form.reset();
+      } catch {
+        statusMsg.textContent = 'Хранилище вкладки недоступно. Заявка не отправлена.';
+      }
+    });
+  </script>
+</body>
+</html>

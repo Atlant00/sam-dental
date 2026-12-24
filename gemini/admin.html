@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <title>Демо · Админ-панель — С.А.М.-Дент</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; font-size: 14px; }
+    th { background: var(--brand-light); color: var(--brand-dark); }
+    td select { min-width: 154px; }
+  </style>
+</head>
+<body>
+  <div class="container section">
+    <h1>Заявки — С.А.М.-Дент</h1>
+    <a class="demo-link" href="./#booking">← К форме записи</a>
+    <div class="demo-note" style="margin-top:16px">Демоверсия · Здесь показаны только тестовые заявки из этой вкладки. Имена и телефоны вымышлены.</div>
+    <div id="adminMsg" class="status-msg" role="status"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Услуга</th>
+            <th>Комментарий</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const tbody = document.getElementById('tbody');
+    const adminMsg = document.getElementById('adminMsg');
+
+    function renderAppointments(appointments) {
+      tbody.replaceChildren();
+      const statuses = { new: 'Новая', confirmed: 'Подтверждена', completed: 'Завершена', cancelled: 'Отменена' };
+      for (const a of appointments) {
+        const row = tbody.insertRow();
+        for (const value of [a.id, a.created_at, a.name]) {
+          row.insertCell().textContent = value;
+        }
+        row.insertCell().textContent = a.phone;
+        row.insertCell().textContent = a.service;
+        row.insertCell().textContent = a.comment || '—';
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', 'Статус заявки ' + a.id);
+        for (const [key, title] of Object.entries(statuses)) {
+          select.add(new Option(title, key, false, a.status === key));
+        }
+        select.onchange = () => updateStatus(a.id, select.value);
+        row.insertCell().append(select);
+        const button = document.createElement('button');
+        button.className = 'btn btn-outline';
+        button.style.cssText = 'padding:6px 10px; font-size:12px;';
+        button.textContent = 'Удалить';
+        button.onclick = () => deleteApp(a.id);
+        row.insertCell().append(button);
+      }
+    }
+
+    const key = 'sam-dental:gemini:demo:v1';
+    function readItems() {
+      return JSON.parse(sessionStorage.getItem(key) || '[]');
+    }
+    function loadAppointments() {
+      try {
+        const items = readItems();
+        renderAppointments(items.map(item => ({
+          ...item, name: 'Анна', phone: '+7 (000) 000-00-00', comment: 'Демо'
+        })));
+        adminMsg.textContent = items.length ? '' : 'Заявок пока нет. Создайте тестовую заявку в форме в этой же вкладке.';
+      } catch {
+        adminMsg.textContent = 'Не удалось прочитать данные вкладки.';
+      }
+    }
+    function saveItems(items) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify(items));
+        loadAppointments();
+      } catch {
+        loadAppointments();
+        adminMsg.textContent = 'Не удалось сохранить изменения.';
+      }
+    }
+    function updateStatus(id, status) {
+      saveItems(readItems().map(a => a.id === id ? { ...a, status } : a));
+    }
+    function deleteApp(id) {
+      if (confirm('Удалить тестовую заявку?')) {
+        saveItems(readItems().filter(a => a.id !== id));
+      }
+    }
+    window.addEventListener('pageshow', loadAppointments);
+    loadAppointments();
+  </script>
+</body>
+</html>
